@@ -1,0 +1,115 @@
+{
+  "extraPractice": [],
+  "groups": [
+    {
+      "label": "Phrases",
+      "terms": [
+        { "english": "Hello", "romanized": "Annyong-Ha Shimneeka", "hangul": "안녕하십니까" },
+        { "english": "Thank you", "romanized": "Kam-Sa Hamneeda", "hangul": "감사합니다" },
+        { "english": "You're welcome", "romanized": "Chahn-Mahn Hey-O", "hangul": "천만해요" },
+        { "english": "I'm sorry", "romanized": "Me-Ahn Hamneeda", "hangul": "미안합니다" },
+        { "english": "Excuse me", "romanized": "Shil-Rae Hamneeda", "hangul": "실례합니다" },
+        { "english": "Yes", "romanized": "Neh", "hangul": "네" },
+        { "english": "No", "romanized": "Anim Needa", "hangul": "아닙니다" },
+        { "english": "Goodbye (when leaving)", "romanized": "Annyong Hee Kay Ship-Sheeyo", "hangul": "안녕히 계십시요" },
+        { "english": "My name is…", "romanized": "Jae Il-Umoon … Imneeda", "hangul": "제 이름은 … 입니다" },
+        { "english": "Enjoy your meal", "romanized": "Mashi-Kae Du Shipshiyo", "hangul": "맛있게 드십시요" },
+        { "english": "Have a good weekend", "romanized": "Joan Jumal Dwey Shipshiyo", "hangul": "좋은 주말 되십시요" },
+        { "english": "Mother", "romanized": "Aw Mawnee", "hangul": "어머니" },
+        { "english": "Father", "romanized": "Aw Bawjee", "hangul": "아버지" }
+      ]
+    },
+    {
+      "label": "Dojang Vocabulary",
+      "terms": [
+        { "english": "TKD school", "romanized": "Dojang", "hangul": "도장" },
+        { "english": "Uniform", "romanized": "Dobok", "hangul": "도복" },
+        { "english": "Belt", "romanized": "Dee", "hangul": "띠" },
+        { "english": "Instructor / Master", "romanized": "Sabumnim", "hangul": "사범님" },
+        { "english": "Form / Pattern", "romanized": "Poomsae", "hangul": "품새" },
+        { "english": "Self defense", "romanized": "Ho-Shin Sool", "hangul": "호신술" },
+        { "english": "Sparring", "romanized": "Gyo-Roogi", "hangul": "겨루기" },
+        { "english": "Board breaking", "romanized": "Kyuk-Pa", "hangul": "격파" },
+        { "english": "Belt exam / Testing", "romanized": "Shim Sa", "hangul": "심사" },
+        { "english": "Demonstration", "romanized": "She-Bum", "hangul": "시범" },
+        { "english": "Warm-up exercise", "romanized": "Choon-Bi Woon Dong", "hangul": "준비운동" }
+      ]
+    },
+    {
+      "label": "Numbers 1–10",
+      "terms": [
+        { "english": "1", "romanized": "Hana", "hangul": "하나" },
+        { "english": "2", "romanized": "Dul", "hangul": "둘" },
+        { "english": "3", "romanized": "Set", "hangul": "셋" },
+        { "english": "4", "romanized": "Net", "hangul": "넷" },
+        { "english": "5", "romanized": "Dahseot", "hangul": "다섯" },
+        { "english": "6", "romanized": "Yahseot", "hangul": "여섯" },
+        { "english": "7", "romanized": "Il-Gop", "hangul": "일곱" },
+        { "english": "8", "romanized": "Yodol", "hangul": "여덟" },
+        { "english": "9", "romanized": "A-Hop", "hangul": "아홉" },
+        { "english": "10", "romanized": "Yol", "hangul": "열" }
+      ]
+    },
+    {
+      "label": "Class Commands",
+      "terms": [
+        { "english": "Attention", "romanized": "Cha-Ryut", "hangul": "차렷" },
+        { "english": "Bow", "romanized": "Kyung-Yet", "hangul": "경례" },
+        { "english": "Bow to Master", "romanized": "Sabumnim Kay Kyung-Yet", "hangul": "사범님께 경례" },
+        { "english": "Bow to Flags", "romanized": "Kukki-Yay Dae Hi-Yo Kyung-Yet", "hangul": "국기에 대하여 경례" },
+        { "english": "Ready", "romanized": "Choon-Bi", "hangul": "준비" },
+        { "english": "Start", "romanized": "Shee-Jak", "hangul": "시작" },
+        { "english": "Return / Reset", "romanized": "Pah-Ro", "hangul": "바로" },
+        { "english": "Finish / Stop", "romanized": "Keumahn", "hangul": "그만" },
+        { "english": "Turn around", "romanized": "Dwee-Ro Do-Rah", "hangul": "뒤로돌아" },
+        { "english": "Switch feet", "romanized": "Pahl-Kyu Dae", "hangul": "발교대" },
+        { "english": "Break (sparring)", "romanized": "Kahl-Yo", "hangul": "갈려" },
+        { "english": "Continue (sparring)", "romanized": "Kay-Sock", "hangul": "계속" }
+      ]
+    },
+    {
+      "label": "Seogi (서기)",
+      "terms": [
+        { "english": "Front stance", "romanized": "Ahp-Goobi", "hangul": "앞굽이" },
+        { "english": "Back stance", "romanized": "Dwee Goobi", "hangul": "뒷굽이" }
+      ]
+    },
+    {
+      "label": "Blocks (Makki 막기)",
+      "terms": [
+        { "english": "Down block", "romanized": "Arrae Mah-Ki", "hangul": "아래 막기" },
+        { "english": "Body block", "romanized": "Mom-Tong Mah-Ki", "hangul": "몸통 막기" },
+        { "english": "Face block", "romanized": "Ahl-Gool Mah-Ki", "hangul": "얼굴 막기" }
+      ]
+    },
+    {
+      "label": "Punches (Jirugi 지르기)",
+      "terms": [
+        { "english": "Body punch", "romanized": "Mom-Tong Jil-Oogi", "hangul": "몸통 지르기" },
+        { "english": "Face punch", "romanized": "Ahl-Gool Jil-Oogi", "hangul": "얼굴지르기" }
+      ]
+    },
+    {
+      "label": "Kicks (Chagi 차기)",
+      "terms": [
+        { "english": "Front kick", "romanized": "Ahp Chagi", "hangul": "앞차기" },
+        { "english": "Round kick", "romanized": "Dohl-Yoh Chagi", "hangul": "돌려차기" },
+        { "english": "Side kick", "romanized": "Yop Chagi", "hangul": "옆차기" },
+        { "english": "Back kick", "romanized": "Dwee Chagi", "hangul": "뒷차기" },
+        { "english": "Axe kick", "romanized": "Chick-Aw Chagi", "hangul": "찍어차기" }
+      ]
+    },
+    {
+      "label": "Taegeuk Poomsae (by belt)",
+      "terms": [
+        { "english": "Green stripe", "romanized": "Tae-Geuk Il-Jahng", "hangul": "태극 1장" },
+        { "english": "Orange belt", "romanized": "Tae-Geuk Ee-Jahng", "hangul": "태극 2장" },
+        { "english": "Green belt", "romanized": "Tae-Geuk Sohm-Jahng", "hangul": "태극 3장" },
+        { "english": "Blue stripe", "romanized": "Tae-Geuk Sah-Jahng", "hangul": "태극 4장" },
+        { "english": "Blue belt", "romanized": "Tae-Geuk Oh-Jahng", "hangul": "태극 5장" },
+        { "english": "Red stripe", "romanized": "Tae-Geuk Yuk-Jahng", "hangul": "태극 6장" },
+        { "english": "Black stripe", "romanized": "Tae-Geuk Pal-Jang", "hangul": "태극 8장" }
+      ]
+    }
+  ]
+}
