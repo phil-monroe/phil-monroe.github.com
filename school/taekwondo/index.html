@@ -470,16 +470,23 @@
 
     .word-display { font-size: 2rem; letter-spacing: 0.02em; }
 
-    .answer-hangul {
-      font-size: 2rem;
+    .answer-romanized {
+      font-size: 2.2rem;
       font-weight: 800;
       color: var(--green-dark);
     }
 
-    .answer-romanized {
-      font-size: 1.15rem;
+    .answer-hangul,
+    .prompt-sub {
+      font-size: 1rem;
       font-weight: 600;
       color: var(--dim);
+    }
+
+    .answer-english {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green-dark);
     }
 
     .show-btn {
@@ -522,6 +529,13 @@
         <option value="extra">Extra practice</option>
       </select>
     </div>
+    <div class="picker">
+      <label for="dirSelect">Direction</label>
+      <select id="dirSelect">
+        <option value="en">English → Korean</option>
+        <option value="ko">Korean → English</option>
+      </select>
+    </div>
     <div class="picker" id="unitPicker">
       <label for="unitSelect">Which</label>
       <select id="unitSelect"></select>
@@ -547,10 +561,12 @@
         <button class="speak-btn" id="speakBtn" aria-label="Say the Korean again" hidden>🔊</button>
 
         <div class="word-display" id="promptDisplay"></div>
+        <div class="prompt-sub" id="promptSub" hidden></div>
 
         <div class="answer-box" id="answerBox" hidden>
-          <div class="answer-hangul" id="answerHangul"></div>
+          <div class="answer-english" id="answerEnglish" hidden></div>
           <div class="answer-romanized" id="answerRomanized"></div>
+          <div class="answer-hangul" id="answerHangul"></div>
         </div>
 
         <button class="show-btn" id="showBtn">Show answer</button>
@@ -593,6 +609,9 @@
     const gotCountEl = document.getElementById('gotCount');
     const missCountEl = document.getElementById('missCount');
     const promptDisplay = document.getElementById('promptDisplay');
+    const dirSelect = document.getElementById('dirSelect');
+    const promptSub = document.getElementById('promptSub');
+    const answerEnglish = document.getElementById('answerEnglish');
     const answerBox = document.getElementById('answerBox');
     const answerRomanized = document.getElementById('answerRomanized');
     const answerHangul = document.getElementById('answerHangul');
@@ -611,11 +630,13 @@
     const modalClose = document.getElementById('modalClose');
 
     const STORAGE_KEY = 'tkd-quiz-state-v1';
+    const DIR_KEY = 'tkd-quiz-direction-v1';
     const EXTRA_KEY = 'tkd-quiz-extra-practice-v1';
 
     let groups = [];         // [{label, terms: [{english, romanized, hangul}]}] as loaded from terms.json
     let allTerms = [];       // every term, flattened
     let extraKeys = [];      // english prompts of terms kept around for repeat practice
+    let direction = 'en';   // 'en' = see English, say Korean; 'ko' = see Korean, say English
     let mode = 'group';      // 'group' | 'all' | 'extra'
     let unitIndex = 0;
     let roundQueue = [];     // terms left to get right this round (shuffled)
@@ -798,13 +819,20 @@
     }
 
     function renderCard() {
-      promptDisplay.textContent = currentTerm.english;
+      const reverse = direction === 'ko';
+      promptDisplay.textContent = reverse ? currentTerm.romanized : currentTerm.english;
+      promptSub.textContent = currentTerm.hangul;
+      promptSub.hidden = !reverse;
+      answerEnglish.textContent = currentTerm.english;
+      answerEnglish.hidden = !reverse;
       answerRomanized.textContent = currentTerm.romanized;
+      answerRomanized.hidden = reverse;
       answerHangul.textContent = currentTerm.hangul;
+      answerHangul.hidden = reverse;
       answerBox.hidden = !revealed;
       judgeRow.hidden = !revealed;
       showBtn.hidden = revealed;
-      speakBtn.hidden = !revealed;
+      speakBtn.hidden = reverse ? false : !revealed;
     }
 
     function startRound(index) {
@@ -892,7 +920,13 @@
       revealed = true;
       renderCard();
       saveState();
-      speak(currentTerm);
+      if (direction === 'en') speak(currentTerm);
+    });
+
+    dirSelect.addEventListener('change', () => {
+      direction = dirSelect.value;
+      try { localStorage.setItem(DIR_KEY, direction); } catch (e) { /* not persisted */ }
+      startRound(unitIndex);
     });
 
     gotBtn.addEventListener('click', () => {
@@ -973,6 +1007,12 @@
         allTerms = groups.reduce((acc, g) => acc.concat(g.terms), []);
         extraKeys = loadExtra(data.extraPractice || []);
         saveExtra();
+
+        try {
+          const d = localStorage.getItem(DIR_KEY);
+          if (d === 'en' || d === 'ko') direction = d;
+        } catch (e) { /* default direction */ }
+        dirSelect.value = direction;
 
         loadingMsg.hidden = true;
         pickerRow.hidden = false;
