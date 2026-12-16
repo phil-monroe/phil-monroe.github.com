@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>School Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fef6e4;
+      --card: #ffffff;
+      --ink: #2b2440;
+      --dim: #7a7290;
+      --purple: #8763e0;
+      --line: #ecdfc8;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 { font-size: 1.7rem; font-weight: 800; margin: 4px 0 2px; }
+    .subtitle { color: var(--dim); font-size: 0.95rem; margin: 0; }
+
+    .links {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      color: inherit;
+      text-decoration: none;
+      box-shadow: 0 4px 0 var(--line);
+    }
+
+    .link-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); }
+    .link-card:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+    .emoji { font-size: 2.2rem; line-height: 1; }
+    .name { font-size: 1.25rem; font-weight: 800; margin: 0; }
+    .desc { color: var(--dim); font-size: 0.9rem; margin: 0; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🎒 School Practice</h1>
+    <p class="subtitle">Pick something to practice</p>
+  </header>
+
+  <nav class="links">
+    <a class="link-card" href="sight-words/">
+      <span class="emoji">🐝</span>
+      <span>
+        <p class="name">Sight Word Spelling</p>
+        <p class="desc">Weekly spelling test words</p>
+      </span>
+    </a>
+    <a class="link-card" href="clock/">
+      <span class="emoji">🕒</span>
+      <span>
+        <p class="name">What time is it?</p>
+        <p class="desc">Read the analogue clock</p>
+      </span>
+    </a>
+    <a class="link-card" href="taekwondo/">
+      <span class="emoji">🥋</span>
+      <span>
+        <p class="name">Taekwondo Korean Quiz</p>
+        <p class="desc">Korean terms for taekwondo</p>
+      </span>
+    </a>
+  </nav>
+</body>
+
+</html>

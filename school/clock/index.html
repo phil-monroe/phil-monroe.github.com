@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Clock Reading Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fef6e4;
+      --card: #ffffff;
+      --ink: #2b2440;
+      --dim: #7a7290;
+      --purple: #8763e0;
+      --purple-dark: #6a45c9;
+      --green: #3fb27f;
+      --green-dark: #2f9269;
+      --red: #e8615a;
+      --red-dark: #cf4941;
+      --line: #ecdfc8;
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; height: 100%; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Baloo 2', system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    h1 { font-size: 1.7rem; font-weight: 800; margin: 4px 0 2px; }
+    .subtitle { color: var(--dim); font-size: 0.95rem; margin: 0; }
+
+    .picker-row {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .picker { display: flex; flex-direction: column; gap: 4px; }
+    .picker label { font-weight: 600; font-size: 0.8rem; color: var(--dim); padding-left: 2px; }
+
+    select {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+    }
+
+    main { width: 100%; max-width: 480px; flex: 1; display: flex; flex-direction: column; }
+
+    .progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--dim);
+      font-weight: 600;
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .progress .stats { display: flex; gap: 12px; }
+
+    .reset-btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--dim);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 0 2px 6px;
+      text-decoration: underline;
+    }
+
+    .reset-btn:hover { color: var(--ink); }
+
+    [hidden] { display: none !important; }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 0 var(--line), 0 10px 24px rgba(43, 36, 64, 0.08);
+      padding: 24px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      text-align: center;
+    }
+
+    .clock { width: 100%; max-width: 280px; height: auto; }
+    .clock .face { fill: #fff; stroke: var(--purple); stroke-width: 5; }
+    .clock .tick { stroke: var(--dim); stroke-width: 1; }
+    .clock .tick.major { stroke: var(--ink); stroke-width: 2.5; }
+    .clock .num { font-family: inherit; font-weight: 800; font-size: 17px; fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+    .clock .hand { stroke-linecap: round; }
+    .clock .hour-hand { stroke: var(--ink); stroke-width: 6; }
+    .clock .minute-hand { stroke: var(--purple-dark); stroke-width: 3.5; }
+    .clock .center { fill: var(--purple-dark); }
+
+    .choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .choice-btn {
+      font-family: inherit;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      background: var(--card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--line);
+    }
+
+    .choice-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+    .choice-btn:disabled { cursor: default; }
+    .choice-btn.correct { background: var(--green); border-color: var(--green-dark); color: white; box-shadow: 0 4px 0 var(--green-dark); }
+    .choice-btn.wrong { background: var(--red); border-color: var(--red-dark); color: white; box-shadow: 0 4px 0 var(--red-dark); }
+
+    .done-screen { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 20px 0; }
+    .done-emoji { font-size: 3.5rem; }
+    .done-title { font-size: 1.5rem; font-weight: 800; }
+    .done-stats { color: var(--dim); font-weight: 600; }
+
+    .again-btn {
+      margin-top: 8px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: white;
+      background: var(--purple);
+      border: none;
+      border-radius: 14px;
+      padding: 14px 26px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--purple-dark);
+    }
+
+    .again-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--purple-dark); }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🕒 What time is it?</h1>
+    <p class="subtitle">Look at the clock and pick the time</p>
+  </header>
+
+  <div class="picker-row">
+    <div class="picker">
+      <label for="levelSelect">Level</label>
+      <select id="levelSelect">
+        <option value="hour">On the hour</option>
+        <option value="half">Half hour</option>
+        <option value="quarter">Quarter hour</option>
+        <option value="five" selected>5 minutes</option>
+      </select>
+    </div>
+  </div>
+
+  <main>
+    <div class="progress">
+      <span id="progressText"></span>
+      <span class="stats">
+        <span>✅ <span id="rightCount">0</span></span>
+        <span>❌ <span id="wrongCount">0</span></span>
+        <button class="reset-btn" id="resetBtn" type="button">Restart</button>
+      </span>
+    </div>
+
+    <div class="card" id="quizCard">
+      <svg class="clock" id="clock" viewBox="0 0 200 200" role="img" aria-label="Analogue clock"></svg>
+      <div class="choices" id="choices"></div>
+    </div>
+
+    <div class="card" id="doneCard" hidden>
+      <div class="done-screen">
+        <div class="done-emoji" id="doneEmoji">🎉</div>
+        <div class="done-title">Round complete!</div>
+        <div class="done-stats" id="doneStats"></div>
+        <button class="again-btn" id="againBtn" type="button">Go again</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const ROUND_SIZE = 10;
+    const STORAGE_KEY = 'clock-state-v1';
+    const MINUTES = {
+      hour: [0],
+      half: [0, 30],
+      quarter: [0, 15, 30, 45],
+      five: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]
+    };
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const clockEl = document.getElementById('clock');
+    const choicesEl = document.getElementById('choices');
+    const levelSelect = document.getElementById('levelSelect');
+    const progressText = document.getElementById('progressText');
+    const rightCountEl = document.getElementById('rightCount');
+    const wrongCountEl = document.getElementById('wrongCount');
+    const quizCard = document.getElementById('quizCard');
+    const doneCard = document.getElementById('doneCard');
+    const doneStats = document.getElementById('doneStats');
+    const doneEmoji = document.getElementById('doneEmoji');
+
+    let level = 'five';
+    let index = 0;       // questions answered so far
+    let right = 0;
+    let wrong = 0;
+    let current = null;  // { h, m }
+    let choices = [];    // array of {h, m}
+    let locked = false;
+    let advanceTimer = null;
+
+    function formatTime(t) {
+      return `${t.h}:${String(t.m).padStart(2, '0')}`;
+    }
+
+    function angles(h, m) {
+      return { hour: (h % 12) * 30 + m * 0.5, minute: m * 6 };
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeChoices(answer, lvl) {
+      const mins = MINUTES[lvl];
+      const seen = new Set([formatTime(answer)]);
+      const out = [answer];
+      const add = (h, m) => {
+        const t = { h: ((h + 11) % 12) + 1, m };
+        if (!mins.includes(m) || seen.has(formatTime(t))) return;
+        seen.add(formatTime(t));
+        out.push(t);
+      };
+      // common mistakes: hands swapped, hour off by one, wrong minutes
+      add(answer.m / 5 === 0 ? 12 : answer.m / 5, (answer.h % 12) * 5);
+      add(answer.h + 1, answer.m);
+      add(answer.h - 1, answer.m);
+      add(answer.h, pick(mins));
+      let guard = 0;
+      while (out.length < 4 && guard++ < 500) {
+        add(1 + Math.floor(Math.random() * 12), pick(mins));
+      }
+      // keep the answer plus 3 distractors, chosen randomly from the mistakes
+      const distractors = shuffle(out.slice(1)).slice(0, 3);
+      return shuffle([answer, ...distractors]);
+    }
+
+    function svgEl(name, attrs) {
+      const el = document.createElementNS(NS, name);
+      Object.keys(attrs).forEach((k) => el.setAttribute(k, attrs[k]));
+      return el;
+    }
+
+    function buildClock() {
+      clockEl.innerHTML = '';
+      clockEl.appendChild(svgEl('circle', { class: 'face', cx: 100, cy: 100, r: 95 }));
+      for (let i = 0; i < 60; i++) {
+        const major = i % 5 === 0;
+        const a = (i * 6 * Math.PI) / 180;
+        const r1 = major ? 80 : 86;
+        const r2 = 91;
+        clockEl.appendChild(svgEl('line', {
+          class: 'tick' + (major ? ' major' : ''),
+          x1: 100 + r1 * Math.sin(a), y1: 100 - r1 * Math.cos(a),
+          x2: 100 + r2 * Math.sin(a), y2: 100 - r2 * Math.cos(a)
+        }));
+      }
+      for (let n = 1; n <= 12; n++) {
+        const a = (n * 30 * Math.PI) / 180;
+        const t = svgEl('text', { class: 'num', x: 100 + 67 * Math.sin(a), y: 100 - 67 * Math.cos(a) });
+        t.textContent = n;
+        clockEl.appendChild(t);
+      }
+      clockEl.appendChild(svgEl('line', { id: 'hourHand', class: 'hand hour-hand', x1: 100, y1: 100, x2: 100, y2: 55 }));
+      clockEl.appendChild(svgEl('line', { id: 'minuteHand', class: 'hand minute-hand', x1: 100, y1: 100, x2: 100, y2: 30 }));
+      clockEl.appendChild(svgEl('circle', { class: 'center', cx: 100, cy: 100, r: 5 }));
+    }
+
+    function drawClock(h, m) {
+      const a = angles(h, m);
+      document.getElementById('hourHand').setAttribute('transform', `rotate(${a.hour} 100 100)`);
+      document.getElementById('minuteHand').setAttribute('transform', `rotate(${a.minute} 100 100)`);
+    }
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ level, index, right, wrong, current, choices }));
+      } catch (e) {
+        // sessionStorage unavailable — skip persistence
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function nextQuestion() {
+      const mins = MINUTES[level];
+      let t;
+      do {
+        t = { h: 1 + Math.floor(Math.random() * 12), m: pick(mins) };
+      } while (current && mins.length * 12 > 1 && formatTime(t) === formatTime(current));
+      current = t;
+      choices = makeChoices(current, level);
+    }
+
+    function render() {
+      rightCountEl.textContent = right;
+      wrongCountEl.textContent = wrong;
+      if (index >= ROUND_SIZE) {
+        quizCard.hidden = true;
+        doneCard.hidden = false;
+        progressText.textContent = 'All done!';
+        doneStats.textContent = `${right} / ${ROUND_SIZE} correct`;
+        doneEmoji.textContent = right === ROUND_SIZE ? '🏆' : right >= ROUND_SIZE * 0.7 ? '🎉' : '💪';
+        return;
+      }
+      quizCard.hidden = false;
+      doneCard.hidden = true;
+      progressText.textContent = `Question ${index + 1} / ${ROUND_SIZE}`;
+      drawClock(current.h, current.m);
+      choicesEl.innerHTML = '';
+      locked = false;
+      choices.forEach((c) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.textContent = formatTime(c);
+        b.addEventListener('click', () => answer(c, b));
+        choicesEl.appendChild(b);
+      });
+    }
+
+    function answer(choice, btn) {
+      if (locked) return;
+      locked = true;
+      const ok = formatTime(choice) === formatTime(current);
+      const buttons = Array.from(choicesEl.children);
+      buttons.forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === formatTime(current)) b.classList.add('correct');
+      });
+      if (ok) {
+        right++;
+      } else {
+        wrong++;
+        btn.classList.add('wrong');
+      }
+      rightCountEl.textContent = right;
+      wrongCountEl.textContent = wrong;
+      advanceTimer = setTimeout(() => {
+        index++;
+        if (index < ROUND_SIZE) nextQuestion();
+        saveState();
+        render();
+      }, ok ? 900 : 1600);
+    }
+
+    function startRound() {
+      clearTimeout(advanceTimer);
+      index = 0;
+      right = 0;
+      wrong = 0;
+      current = null;
+      nextQuestion();
+      saveState();
+      render();
+    }
+
+    levelSelect.addEventListener('change', () => {
+      level = levelSelect.value;
+      startRound();
+    });
+    document.getElementById('resetBtn').addEventListener('click', startRound);
+    document.getElementById('againBtn').addEventListener('click', startRound);
+
+    buildClock();
+    const saved = loadState();
+    if (saved && MINUTES[saved.level] && saved.current && Array.isArray(saved.choices)) {
+      level = saved.level;
+      index = saved.index;
+      right = saved.right;
+      wrong = saved.wrong;
+      current = saved.current;
+      choices = saved.choices;
+      levelSelect.value = level;
+      render();
+    } else {
+      startRound();
+    }
+  </script>
+</body>
+
+</html>
