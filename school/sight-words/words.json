@@ -21,9 +21,9 @@
         { "label": "Week 2", "date": "2026-11-06", "words": ["children", "city", "different", "early", "eight", "every", "family", "finally"] },
         { "label": "Week 3", "date": "2026-11-13", "words": ["great", "hour", "house", "inside", "know", "large", "light", "maybe"] },
         { "label": "Week 4", "date": "2026-11-20", "words": ["mind", "move", "need", "number", "once", "picture", "pretty", "right"] },
-        { "label": "Week 5", "date": "2026-12-04", "words": ["school", "second", "short", "sister", "sleep", "something", "stand", "state"] },
-        { "label": "Week 6", "date": "2026-12-11", "words": ["still", "stop", "teacher", "them", "together", "took", "tree", "under"] },
-        { "label": "Week 7", "date": "2026-12-18", "words": ["use", "walk", "winter", "woke", "yard", "year"] }
+        { "label": "Week 5", "date": "2026-12-11", "words": ["school", "second", "short", "sister", "sleep", "something", "stand", "state"] },
+        { "label": "Week 6", "date": "2026-12-18", "words": ["still", "stop", "teacher", "them", "together", "took", "tree"] },
+        { "label": "Week 7", "date": "2026-12-25", "words": ["under", "use", "walk", "winter", "woke", "yard", "year"] }
       ]
     },
     {
