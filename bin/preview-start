@@ -1,0 +1,43 @@
+#!/bin/bash
+# Serve the site in the background on port $SANDBOX_PREVIEW_PORT (default 3000). Stop with bin/preview-stop.
+set -e
+cd "$(dirname "$0")/.."
+
+PID_FILE=.preview.pid
+LOG_FILE=${PREVIEW_LOG:-/tmp/phil-monroe-preview.log}
+PORT=${SANDBOX_PREVIEW_PORT:-3000}
+
+# /proc where there is one (the sandbox has no ps), ps elsewhere (macOS).
+running() {
+  { tr '\0' ' ' <"/proc/$1/cmdline" || ps -p "$1" -o args=; } 2>/dev/null | grep -q preview-server.js
+}
+
+if [ -f "$PID_FILE" ] && running "$(cat "$PID_FILE")"; then
+  echo "Preview already running (pid $(cat "$PID_FILE")). Run bin/preview-stop first."
+  exit 1
+fi
+
+set -m
+nohup node bin/preview-server.js >"$LOG_FILE" 2>&1 &
+pid=$!
+set +m
+
+# Wait for our own server's log line: something else on the port would answer a request too.
+for _ in $(seq 100); do
+  if grep -q '^listening on' "$LOG_FILE"; then
+    if [ -n "$SANDBOX_PREVIEW_HOST" ]; then
+      echo "Preview ready: https://$SANDBOX_PREVIEW_HOST"
+    else
+      echo "Preview ready: http://localhost:$PORT"
+    fi
+    exit 0
+  fi
+  kill -0 "$pid" 2>/dev/null || break
+  sleep 0.1
+done
+
+# The whole job (set -m), so a shim's child goes too.
+kill -- "-$pid" 2>/dev/null || true
+cat "$LOG_FILE"
+echo "Preview did not start on port $PORT."
+exit 1

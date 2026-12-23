@@ -1,0 +1,28 @@
+#!/bin/bash
+# Stop the preview server started by bin/preview-start.
+cd "$(dirname "$0")/.."
+
+PID_FILE=.preview.pid
+[ -f "$PID_FILE" ] || exit 0
+pid=$(cat "$PID_FILE")
+
+# /proc where there is one (the sandbox has no ps), ps elsewhere (macOS).
+# An exited but unreaped process has no command line left, so it doesn't count.
+running() {
+  { tr '\0' ' ' <"/proc/$pid/cmdline" || ps -p "$pid" -o args=; } 2>/dev/null | grep -q preview-server.js
+}
+
+if running; then
+  kill "$pid"
+  for _ in $(seq 50); do
+    running || break
+    sleep 0.1
+  done
+  if running; then
+    echo "Preview server (pid $pid) did not stop."
+    exit 1
+  fi
+  echo "Stopped preview server."
+fi
+
+rm -f "$PID_FILE"
